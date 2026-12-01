@@ -3,7 +3,7 @@
  *
  * Deploy as a Cloudflare Worker. Configure:
  *   SITE_ORIGIN=https://tanmayi1996.github.io
- *   ALLOWED_HOSTS=help.salesforce.com
+ *   ALLOWED_HOSTS=help.salesforce.com,docs.reltio.com
  *
  * ALLOWED_HOSTS is a comma-separated list of exact hostnames.
  * Never turn this into an unrestricted public proxy.
