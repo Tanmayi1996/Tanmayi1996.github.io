@@ -21,7 +21,7 @@ This is a restricted fetch proxy, not an open proxy. It:
 | Variable | Value |
 |---|---|
 | `SITE_ORIGIN` | `https://tanmayi1996.github.io` |
-| `ALLOWED_HOSTS` | `help.salesforce.com` |
+| `ALLOWED_HOSTS` | `help.salesforce.com,docs.reltio.com` |
 
 Add any other public documentation hostnames you trust to `ALLOWED_HOSTS`, separated by commas. Use exact hostnames, not broad wildcards. For example, add `,docs.example.com` if you need that exact host. Deploy the changes.
 
@@ -33,11 +33,15 @@ Cloudflare's current dashboard setup is documented in the [Workers dashboard qui
 
 1. Open [DocScore Lab](https://tanmayi1996.github.io/doc-score/).
 2. Select **Fetch URL**.
-3. Enter the public Salesforce Help article URL.
+3. Enter the public documentation URL. For the Reltio article, use the `docs.reltio.com` hostname.
 4. Paste your Worker URL into **Optional fetch proxy URL**.
 5. Select **Fetch page**, then **Analyze documentation**.
 
 You only need to enter the Worker URL once per browser session; the page does not persist it.
+
+## Public documentation host notes
+
+The sample allowlist includes `help.salesforce.com` and `docs.reltio.com`. Keep only the exact public hostnames you need. If a page redirects to another hostname, inspect that destination and add it only if it is a trusted public documentation host.
 
 ## Salesforce-specific notes
 
