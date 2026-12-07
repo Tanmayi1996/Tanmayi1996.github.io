@@ -103,25 +103,38 @@ body.dark{--paper:#101827;--ink:#edf2fb;--muted:#aab6ca;--line:#2b3a54;--soft:#2
 <div class="section-head"><div class="kicker">Small experiments · Try them</div><h2>Mini projects you can interact with</h2><p>These browser-based demos are lightweight prototypes that showcase how I approach everyday technical-writing tasks. They run locally in your browser; no sign-in or data submission is required.</p></div>
 <div class="mini-grid">
 <article class="mini-card"><div class="mini-icon">✧</div><h3>Release note composer</h3><p>Turn a confirmed product change into a clean first-draft release note.</p><button type="button" data-open-tool="release">Open composer →</button></article>
-<article class="mini-card"><div class="mini-icon">⌁</div><h3>API response explorer</h3><p>Explore example API methods, status codes, and request/response patterns.</p><button type="button" data-open-tool="api">Explore API →</button></article>
+<article class="mini-card"><div class="mini-icon">⌁</div><h3>API doc generator</h3><p>Turn endpoint details, parameters, and response examples into structured API documentation.</p><button type="button" data-open-tool="api">Generate API docs →</button></article>
 <article class="mini-card"><div class="mini-icon">✓</div><h3>Docs health analyzer</h3><p>Get quick readability signals for a paragraph or help article draft.</p><button type="button" data-open-tool="quality">Analyze a draft →</button></article>
 <article class="mini-card"><div class="mini-icon">▦</div><h3>Markdown table builder</h3><p>Convert pipe-separated rows into a copy-ready Markdown table.</p><button type="button" data-open-tool="table">Build a table →</button></article>
 <article class="mini-card"><div class="mini-icon">◉</div><h3>DocScore Lab</h3><p>Audit Markdown, text, and HTML documentation. Get a score, category breakdown, and practical improvement suggestions.</p><a href="/doc-score/" style="align-self:flex-start;color:#aebcff;font-weight:850;font-size:.81rem">Open documentation audit →</a></article>
 </div>
 <div class="lab-shell" id="lab"><div class="lab-top"><div style="display:flex;align-items:center;gap:11px"><span class="window-dots"><i></i><i></i><i></i></span><span class="lab-title">Tanny's documentation playground</span></div><small>Interactive demos · Runs in your browser</small></div>
-<div class="tab-row" role="tablist" aria-label="Mini project tools"><button class="tab-btn active" data-tab="release" role="tab" aria-selected="true">Release note composer</button><button class="tab-btn" data-tab="api" role="tab" aria-selected="false">API explorer</button><button class="tab-btn" data-tab="quality" role="tab" aria-selected="false">Docs health</button><button class="tab-btn" data-tab="table" role="tab" aria-selected="false">Table builder</button></div>
+<div class="tab-row" role="tablist" aria-label="Mini project tools"><button class="tab-btn active" data-tab="release" role="tab" aria-selected="true">Release note composer</button><button class="tab-btn" data-tab="api" role="tab" aria-selected="false">API doc generator</button><button class="tab-btn" data-tab="quality" role="tab" aria-selected="false">Docs health</button><button class="tab-btn" data-tab="table" role="tab" aria-selected="false">Table builder</button></div>
 <div class="lab-panel active" id="panel-release" role="tabpanel"><div class="lab-grid"><div class="tool-box"><h3>Compose a Salesforce-style release note</h3><div class="field"><label for="rn-title">Release note title</label><input id="rn-title" value="Build and Customize Adaptive Mobile UI with the Visual Studio Code-Based Modeler"></div><div class="field"><label for="rn-impact">Feature description</label><textarea id="rn-impact" style="min-height:190px">Experience the modernized Consumer Goods Cloud mobile UI using the same mobile application across both managed package and on-platform data model versions. The Visual Studio Code-Based Modeler provides a unified IDE for customizing both legacy and new UIs across managed package and on-platform versions. With a unified configuration model and modern design system, you can build custom pages, Your Day, Customer 360, guided flows, editable cards, pill actions, and UI components alongside your data structures and business logic. Managed package users can switch between the new Adaptive UI and the legacy UI.</textarea></div><div class="field"><label for="rn-where">Where</label><textarea id="rn-where">This change applies to Lightning Experience in Enterprise, Unlimited, Einstein 1, and Agentforce 1 editions with Consumer Goods Cloud enabled.</textarea></div><div class="field"><label for="rn-who">Who</label><textarea id="rn-who">This change applies to Customizers, Developers, and Technical Consultants who manage Consumer Goods Cloud configurations. Mobile app end users can now view the Adaptive UI in Consumer Goods Cloud.</textarea></div><div class="tool-actions"><button class="tool-btn" id="rn-generate">Generate release note</button><button class="tool-btn secondary" id="rn-copy">Copy Markdown</button></div><p class="demo-note">Use a clear, action-oriented title, a concise feature description, and separate Where and Who statements. Verify product behavior, edition availability, and audience before publishing.</p><div class="tool-status" id="rn-status" aria-live="polite"></div></div><div class="output-box"><div class="output-head"><span>MARKDOWN OUTPUT</span><span>Release note preview</span></div><pre id="rn-output"></pre></div></div></div>
-<div class="lab-panel" id="panel-api" role="tabpanel"><div class="lab-grid"><div class="tool-box"><h3>Explore a sample endpoint</h3><div class="field"><label for="api-endpoint">Endpoint</label><select id="api-endpoint"><option value="list">GET /v1/projects</option><option value="create">POST /v1/projects</option><option value="get">GET /v1/projects/{projectId}</option><option value="delete">DELETE /v1/projects/{projectId}</option></select></div><div class="field"><label for="api-token">Demo bearer token (optional)</label><input id="api-token" placeholder="demo-token"></div><button class="tool-btn" id="api-run">Show example request</button><p class="demo-note">This is a static teaching example. It does not call a live API or send your input anywhere.</p></div><div class="output-box"><div class="output-head"><span>REQUEST & RESPONSE</span><span id="api-status">200 OK</span></div><pre id="api-output">GET /v1/projects
-Authorization: Bearer demo-token
-Accept: application/json
+<div class="lab-panel" id="panel-api" role="tabpanel"><div class="lab-grid"><div class="tool-box"><h3>Generate API documentation</h3>
+<div class="field"><label for="api-method">HTTP method</label><select id="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></div>
+<div class="field"><label for="api-path">Endpoint path</label><input id="api-path" value="/v1/projects/{projectId}" placeholder="/v1/resource"></div>
+<div class="field"><label for="api-summary">Operation summary</label><input id="api-summary" value="Retrieve a project" placeholder="Briefly describe what the endpoint does"></div>
+<div class="field"><label for="api-description">Description and behavior</label><textarea id="api-description">Returns the details of the specified project. The project ID must identify an existing project.</textarea></div>
+<div class="field"><label for="api-auth">Authentication</label><input id="api-auth" value="Bearer token" placeholder="For example, OAuth 2.0 or API key"></div>
+<div class="field"><label for="api-parameters">Parameters (one per line: name | location | required | description)</label><textarea id="api-parameters">projectId | path | Yes | Unique identifier of the project</textarea></div>
+<div class="field"><label for="api-request">Request body example (optional)</label><textarea id="api-request" placeholder='{"name":"Project name"}'></textarea></div>
+<div class="field"><label for="api-response">Success response example</label><textarea id="api-response">{
+  "id": "prj_101",
+  "name": "Docs refresh",
+  "status": "active"
+}</textarea></div>
+<div class="field"><label for="api-status-code">Success status code</label><input id="api-status-code" value="200 OK"></div>
+<div class="field"><label for="api-errors">Error responses (one per line: status code | meaning)</label><textarea id="api-errors">400 | Invalid request parameters
+401 | Authentication is missing or invalid
+404 | Project not found</textarea></div>
+<div class="tool-actions"><button class="tool-btn" id="api-run">Generate API documentation</button><button class="tool-btn secondary" id="api-copy">Copy Markdown</button></div>
+<p class="demo-note">The generator creates a Markdown draft from the details you provide. It does not inspect a live API or validate the endpoint. Confirm the contract with the API specification or engineering team.</p><div class="tool-status" id="api-status" aria-live="polite"></div></div>
+<div class="output-box"><div class="output-head"><span>GENERATED API DOCUMENTATION</span><span>Markdown preview</span></div><pre id="api-output"># Retrieve a project
 
-HTTP/1.1 200 OK
-{
-  "items": [
-    {"id":"prj_101","name":"Docs refresh","status":"active"}
-  ],
-  "count": 1
-}</pre></div></div></div>
+`GET /v1/projects/{projectId}`
+
+Returns the details of the specified project.</pre></div></div></div>
 <div class="lab-panel" id="panel-quality" role="tabpanel"><div class="lab-grid"><div class="tool-box"><h3>Check a documentation draft</h3><div class="field"><label for="qa-text">Paste a paragraph or help article excerpt</label><textarea id="qa-text" style="min-height:190px">The platform allows users to configure workspace notifications. Users can choose which events they want to receive. This setting is available from the workspace preferences page. TODO: add the exact navigation path.</textarea></div><div class="tool-actions"><button class="tool-btn" id="qa-run">Analyze draft</button><button class="tool-btn secondary" id="qa-clear">Clear</button></div><p class="demo-note">Quick heuristics for writing review, not a formal readability score or a replacement for editorial judgment.</p></div><div class="tool-box"><h3>Draft health snapshot</h3><div class="metrics"><div class="metric"><b id="qa-words">—</b><span>Words</span></div><div class="metric"><b id="qa-sentences">—</b><span>Sentences</span></div><div class="metric"><b id="qa-average">—</b><span>Words / sentence</span></div></div><div class="output-head" style="padding:8px 0;border-top:1px solid #263650"><span>REVIEW SUGGESTIONS</span></div><div id="qa-findings" class="output-preview" aria-live="polite">Run the analyzer to see suggested areas to review.</div></div></div></div>
 <div class="lab-panel" id="panel-table" role="tabpanel"><div class="lab-grid"><div class="tool-box"><h3>Build a Markdown table</h3><div class="field"><label for="table-rows">Enter rows (separate columns with |)</label><textarea id="table-rows" style="min-height:190px">Parameter | Required | Description
 limit | No | Maximum number of results
@@ -152,13 +165,29 @@ page | No | Page number for pagination</textarea></div><div class="tool-actions"
   async function copyText(text){try{await navigator.clipboard.writeText(text);toast("Copied to clipboard")}catch(e){toast("Clipboard unavailable in this browser — select and copy the text")}}
   function generateRelease(){const title=$("rn-title").value.trim()||"Add a release note title";const description=$("rn-impact").value.trim()||"Add a description of the feature and its benefits.";const where=$("rn-where").value.trim()||"Add the product, platform, and edition availability.";const who=$("rn-who").value.trim()||"Add the personas and users affected by this change.";const output="# "+title+"\\n\\n"+description+"\\n\\n**Where:** "+where+"\\n\\n**Who:** "+who;$("rn-output").textContent=output;$("rn-status").textContent="Release note generated. Verify product behavior, availability, and audience before publishing."}
   $("rn-generate").addEventListener("click",generateRelease);$("rn-copy").addEventListener("click",()=>copyText($("rn-output").textContent));generateRelease();
-  const apiSamples={
-    list:{status:"200 OK",text:'GET /v1/projects\nAuthorization: Bearer [demo-token]\nAccept: application/json\n\nHTTP/1.1 200 OK\n{\n  "items": [\n    {"id":"prj_101","name":"Docs refresh","status":"active"}\n  ],\n  "count": 1\n}'},
-    create:{status:"201 Created",text:'POST /v1/projects\nAuthorization: Bearer [demo-token]\nContent-Type: application/json\n\n{\n  "name": "API guide refresh",\n  "description": "Update endpoint examples"\n}\n\nHTTP/1.1 201 Created\n{\n  "id": "prj_205",\n  "name": "API guide refresh",\n  "status": "active"\n}'},
-    get:{status:"200 OK",text:'GET /v1/projects/prj_101\nAuthorization: Bearer [demo-token]\n\nHTTP/1.1 200 OK\n{\n  "id": "prj_101",\n  "name": "Docs refresh",\n  "status": "active"\n}'},
-    delete:{status:"204 No Content",text:'DELETE /v1/projects/prj_101\nAuthorization: Bearer [demo-token]\n\nHTTP/1.1 204 No Content\n[empty response body]'}
-  };
-  $("api-run").addEventListener("click",()=>{const sample=apiSamples[$("api-endpoint").value];const token=$("api-token").value.trim()||"[demo-token]";$("api-output").textContent=sample.text.replace("[demo-token]",token);$("api-status").textContent=sample.status});
+  function generateApiDocs(){
+    const method=$("api-method").value;
+    const path=$("api-path").value.trim()||"/v1/resource";
+    const summary=$("api-summary").value.trim()||"Describe this operation";
+    const description=$("api-description").value.trim()||"Add a description of the endpoint behavior.";
+    const auth=$("api-auth").value.trim()||"Specify the authentication method.";
+    const parameters=$("api-parameters").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+    const request=$("api-request").value.trim();
+    const response=$("api-response").value.trim();
+    const status=$("api-status-code").value.trim()||"200 OK";
+    const errors=$("api-errors").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+    const rows=parameters.map(line=>{const parts=line.split("|").map(x=>x.trim());return "| "+(parts[0]||"—")+" | "+(parts[1]||"—")+" | "+(parts[2]||"—")+" | "+(parts.slice(3).join(" | ")||"—")+" |";});
+    let output="# "+summary+"\\n\\n`"+method+" "+path+"`\\n\\n"+description+"\\n\\n## Authentication\\n\\n"+auth+"\\n\\n## Parameters\\n\\n";
+    output+="| Name | Location | Required | Description |\\n| --- | --- | --- | --- |\\n"+(rows.length?rows.join("\\n"):"| — | — | — | No parameters documented |")+"\\n\\n";
+    if(request) output+="## Request body\\n\\n```json\\n"+request+"\\n```\\n\\n";
+    output+="## Responses\\n\\n### "+status+"\\n\\n```json\\n"+(response||"{}")+"\\n```\\n\\n";
+    if(errors.length){output+="### Error responses\\n\\n| Status code | Description |\\n| --- | --- |\\n"+errors.map(line=>{const p=line.split("|").map(x=>x.trim());return "| "+(p[0]||"—")+" | "+(p.slice(1).join(" | ")||"—")+" |";}).join("\\n");}
+    $("api-output").textContent=output;
+    $("api-status").textContent="Documentation generated. Review the draft against the API contract.";
+  }
+  $("api-run").addEventListener("click",generateApiDocs);
+  $("api-copy").addEventListener("click",()=>copyText($("api-output").textContent));
+  generateApiDocs();
   function analyze(){const text=$("qa-text").value.trim();const words=text.match(/[A-Za-z0-9’'-]+/g)||[];const sentences=text.split(/[.!?]+/).map(s=>s.trim()).filter(Boolean);const avg=sentences.length?(words.length/sentences.length):0;const long=sentences.filter(s=>(s.match(/[A-Za-z0-9’'-]+/g)||[]).length>24);const flags=[];if(!text)flags.push("Add some content to analyze.");if(/\b(TODO|TBD|FIXME|Lorem ipsum)\b/i.test(text))flags.push("Replace placeholder text before publishing.");if(long.length)flags.push(long.length+" sentence(s) contain more than 24 words. Consider splitting them.");if(/\b(is|are|was|were|be|been)\s+\w+ed\s+by\b/i.test(text))flags.push("Possible passive-voice construction found. Check whether an active subject would be clearer.");if(words.length&&words.length<30)flags.push("Short sample: assess readability in the context of the full page.");if(text&&!flags.length)flags.push("No basic heuristic flags found. Still review accuracy, task flow, terminology, and accessibility.");$("qa-words").textContent=words.length;$("qa-sentences").textContent=sentences.length;$("qa-average").textContent=avg?avg.toFixed(1):"0";$("qa-findings").innerHTML=flags.map(f=>'<p>• '+f.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</p>').join("")}
   $("qa-run").addEventListener("click",analyze);$("qa-clear").addEventListener("click",()=>{$("qa-text").value="";analyze()});analyze();
   function buildTable(){const lines=$("table-rows").value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);if(!lines.length){$("table-output").textContent="Enter a header row and at least one data row.";return}const rows=lines.map(line=>line.split("|").map(cell=>cell.trim()));const width=Math.max(...rows.map(r=>r.length));const normalized=rows.map(r=>Array.from({length:width},(_,i)=>(r[i]||"").replace(/\|/g,"\\|")));const header=normalized[0];const body=normalized.slice(1);const format=row=>"| "+row.join(" | ")+" |";const output=[format(header),format(header.map(()=>"---")),...body.map(format)].join("\n");$("table-output").textContent=output;$("table-status").textContent="Markdown table created with "+width+" columns and "+body.length+" data rows."}
